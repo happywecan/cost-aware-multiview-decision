@@ -25,6 +25,9 @@
 | 實驗 | 內容 | 狀態 |
 |---|---|---|
 | exp001 | 合成資料上的基準策略比較，建立指標與實驗流程 | ✅ 完成 |
+| exp002 | 修正同視角獨立假設（8 方位視角偏誤與視角去重複） | ✅ 完成 |
+| exp003 | 觀測去重（節點 ID + 時間戳）、TTL 短期記憶與動態遮擋 | ✅ 完成 |
+| exp004 | 攝影機數量擴展（1／2／4 台）與記憶／去重模組消融比較 | ✅ 完成 |
 
 **exp001：格子地圖倉儲巡檢的五種策略比較**（`src/sim.py`，500 個場景，各策略使用相同地圖與目標）
 
@@ -50,6 +53,12 @@ python -m venv .venv
 pip install -r requirements.txt
 python src/sim.py --quick      # 快速確認可以跑
 python src/sim.py              # 完整實驗，輸出到 results/exp001/
+python src/exp002.py --quick   # exp002 快速驗證
+python src/exp002.py           # exp002 完整實驗，輸出到 results/exp002/
+python src/exp003.py --quick   # exp003 快速驗證
+python src/exp003.py           # exp003 完整實驗，輸出到 results/exp003/
+python src/exp004.py --quick   # exp004 快速驗證
+python src/exp004.py           # exp004 完整實驗，輸出到 results/exp004/
 ```
 
 ## 目錄結構
@@ -63,9 +72,11 @@ docs/           文獻筆記、資料來源、待決問題
 
 ## 參考文獻
 
+詳細書目與摘要整理見 [`docs/literature.md`](docs/literature.md)。
+
 1. Liu, Y.-C., et al. (2020). When2com: Multi-agent perception via communication graph grouping. *CVPR*, 4106–4115.
 2. Hu, Y., et al. (2022). Where2comm: Communication-efficient collaborative perception via spatial confidence maps. *NeurIPS 35*.
-3. Chen 與 Kurniawati：部分未知與遮擋環境下的 POMDP 目標搜尋規劃（完整書目待補）。
-4. REFLECT：以機器人多模態紀錄診斷失敗原因並引導修正（完整書目待補）。
-5. Wu 等人：具身多代理協作的感知、規劃與回饋綜述（完整書目待補）。
-6. FogROS2-PLR：雲端機器人的回應期限（完整書目待補）。
+3. Chen, Y., & Kurniawati, H. (2023). POMDP planning for object search in partially unknown environment. *NeurIPS 36*.
+4. Liu, Z., Bahety, A., & Song, S. (2023). REFLECT: Summarizing robot experiences for failure explanation and correction. *CoRL* (*PMLR* 229).
+5. Wu, D., et al. (2025). Generative multi-agent collaboration in embodied AI: A systematic review. *IJCAI*, 10723–10732.
+6. Chen, K., et al. (2025). FogROS2-PLR: Probabilistic latency-reliability for cloud robotics. *ICRA* (`arXiv:2410.05562`).
